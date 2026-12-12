@@ -76,7 +76,7 @@ p{margin:0}
 .hero .txt p.lead{margin-top:clamp(16px,1.8vw,24px);font:600 clamp(28px,2.9vw,40px)/1.12 var(--hand);color:var(--copper)}
 @media(max-width:900px){
   /* телефон: первый экран целиком, текст по центру, продукты по кругу */
-  .hero{--H:calc(100svh - 77px);min-height:var(--H);padding:0}
+  .hero{--H:calc(100svh - 77px);min-height:var(--H);padding:0;margin-bottom:calc(100lvh - 100svh + 40px)}
   .drips{top:calc(var(--H) * .02)}
   .fl-spray{left:7vw;top:calc(var(--H) * .06);height:calc(var(--H) * .17)}
   .fl-rasp{left:auto;right:11vw;top:calc(var(--H) * .05);height:calc(var(--H) * .22)}
@@ -106,7 +106,16 @@ p{margin:0}
 /* подбор + каталог */
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:28px}
 .head p{color:var(--mute);max-width:36em}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.fbox{position:relative;z-index:6;margin-bottom:12px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1.5px solid transparent;border-radius:999px;background:linear-gradient(#fff,#fff) padding-box,var(--gold) border-box;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.fbtn span{color:var(--mute);font-weight:500}
+.fbtn b{color:var(--copper)}
+.fbtn i{width:8px;height:8px;margin:-4px 0 0 6px;border:solid var(--copper);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .25s,margin .25s}
+.fbox.open .fbtn i{rotate:-135deg;margin-top:4px}
+.fbtn:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+/* список задач — выпадает поверх каталога и не сдвигает карточки */
+.chips{position:absolute;top:calc(100% + 8px);left:0;width:min(620px,100%);display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 44px -18px rgba(40,20,10,.35);opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .2s,translate .2s,visibility 0s .2s}
+.fbox.open .chips{opacity:1;visibility:visible;translate:none;transition:opacity .2s,translate .2s}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--gold) border-box;color:#fff;border-color:transparent;text-shadow:0 1px 1px rgba(90,30,10,.35)}
@@ -260,7 +269,10 @@ footer .age{color:var(--copper);border-color:transparent;background:linear-gradi
     <div class="head">
       <h2>Каталог</h2>
     </div>
-    <div class="chips" role="group" aria-label="Подбор по задаче" id="chips"></div>
+    <div class="fbox" id="fbox">
+      <button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="chips"><span>Подбор:</span> <b id="fcur">Все</b><i aria-hidden="true"></i></button>
+      <div class="chips" role="group" aria-label="Подбор по задаче" id="chips"></div>
+    </div>
     <p class="hint" id="hint" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
 
@@ -425,10 +437,18 @@ function pick(k){
   let n = 0;
   for (const c of grid.children){ const on = k==='all' || c.dataset.t.split(' ').includes(k); c.hidden = !on; if (on) n++; }
   for (const b of chips.children) b.setAttribute('aria-pressed', b.dataset.k===k);
+  document.getElementById('fcur').textContent = TASKS.find(t => t[0]===k)[1];
   hint.innerHTML = k==='all' ? `Вся линейка — <b>${n} ${word(n)}</b>` : `${TASKS.find(t=>t[0]===k)[1]}: <b>${n} ${word(n)}</b>`;
   try { sessionStorage.setItem('sf-task', k); } catch(e){}
 }
-chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.k); });
+chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { pick(b.dataset.k); drop(false); } });
+// выпадающий список: открыть кнопкой, закрыть выбором, кликом мимо или Esc
+const fbox = document.getElementById('fbox'), fbtn = document.getElementById('fbtn');
+function drop(on){ fbox.classList.toggle('open', on); fbtn.setAttribute('aria-expanded', on); chips.inert = !on; }
+drop(false);
+fbtn.addEventListener('click', () => drop(!fbox.classList.contains('open')));
+document.addEventListener('click', e => { if (!fbox.contains(e.target)) drop(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && fbox.classList.contains('open')) { drop(false); fbtn.focus(); } });
 // состав выезжает поверх фото — размер карточки не меняется
 function comp(card, on){
   card.classList.toggle('open', on);
@@ -641,10 +661,10 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
   track.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     e.preventDefault();
-    if (a.dataset.task) document.getElementById('t-' + a.dataset.task)?.click();
+    if (a.dataset.task && typeof pick === 'function') pick(a.dataset.task);
     requestAnimationFrame(() => {
       const bar = document.querySelector('.topbar').offsetHeight + 12;
-      const chips = absTop(document.getElementById('chips'));
+      const chips = absTop(document.getElementById('fbox'));
       const card = [...document.querySelectorAll('#grid .card')].find(c => c.offsetParent);
       let y = chips - bar;
       if (card) {
@@ -674,7 +694,7 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // [селектор, вариант, шаг задержки внутри одной «волны»]
     const groups = [
-      ['#catalog .head', '', 0], ['#chips .chip', 'chip', 45], ['#hint', '', 0], ['#grid .card', 'pop', 80],
+      ['#catalog .head', '', 0], ['#fbox', '', 0], ['#hint', '', 0], ['#grid .card', 'pop', 80],
       ['.inhead > h2, .inhead > p', '', 90], ['.base > div', '', 90], ['.irow', 'right', 90],
       ['#faq h2, #faq h2 + p', '', 90], ['#faq details', '', 70],
     ];
