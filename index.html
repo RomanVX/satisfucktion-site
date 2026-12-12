@@ -64,7 +64,7 @@ p{margin:0}
 .brand img{will-change:scale}
 .hero{--H:min(780px,calc(100svh - 77px))}
 .drips{position:absolute;top:calc(var(--H) * -.07);left:0;width:100%;height:calc(var(--H) * .64);z-index:0;pointer-events:none;overflow:hidden}
-@media(max-width:900px){.drips{height:calc(var(--H) * .45)}}
+@media(max-width:900px){.drips{height:calc(var(--H) * .45)}.fl{will-change:translate,scale,opacity}.topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.97)}}
 /* глубина: спрей (дальний) → raspberry → банка → hybrid (ближний, с размытием) */
 .fl-spray{z-index:1;left:17vw;top:calc(var(--H) * .05);height:calc(var(--H) * .2);width:auto;transform:rotate(28deg)}
 .fl-rasp{z-index:2;left:69vw;top:calc(var(--H) * .44);height:calc(var(--H) * .44);width:auto;transform:rotate(12deg)}
@@ -484,7 +484,9 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
   // размытие ближних: data-blur — радиус в пикселях исходника, пересчитываем под размер на экране
   // ширину не читаем на каждом кадре (это заставляет браузер пересчитывать вёрстку) — берём из кэша;
   // радиус округляем до 0.25px и пишем, только когда он изменился: перерисовка размытия дорогая
+  const noBlur = matchMedia('(max-width: 900px)');   // на телефоне без размытия — оно даёт рывки
   function soft(el, f){
+    if (noBlur.matches) f = 0;
     if (el._b == null) el._b = el.dataset.blur * el.offsetWidth / el.getAttribute('width');
     const px = Math.round(el._b * f * 4) / 4;
     if (px === el._px) return;
