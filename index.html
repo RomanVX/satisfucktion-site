@@ -73,11 +73,13 @@ p{margin:0}
 .tw-w:empty::before{content:"\200b"}
 .hero .txt p.lead{margin-top:clamp(16px,1.8vw,24px);font:600 clamp(28px,2.9vw,40px)/1.12 var(--hand);color:var(--copper)}
 @media(max-width:900px){
-  .hero{display:block;min-height:0;padding:32px 0 64vw}
-  .fl-fist{top:auto;bottom:6vw;left:-8vw;width:58vw;transform:rotate(10deg)}
-  .fl-hyb{top:auto;bottom:-2vw;right:-4vw;height:66vw;transform:rotate(-9deg)}
-  .fl-rasp{top:auto;left:auto;right:30vw;bottom:10vw;height:34vw}
-  .fl-spray{left:4vw;top:8px;height:22vw}
+  /* телефон: первый экран целиком, текст по центру, продукты по кругу */
+  .hero{--H:calc(100svh - 77px);min-height:var(--H);padding:0}
+  .drips{top:calc(var(--H) * .02)}
+  .fl-spray{left:3vw;top:calc(var(--H) * .03);height:calc(var(--H) * .17)}
+  .fl-rasp{left:auto;right:5vw;top:calc(var(--H) * .02);height:calc(var(--H) * .22)}
+  .fl-fist{top:auto;left:-14vw;bottom:calc(var(--H) * .01);width:min(58vw,calc(var(--H) * .36))}
+  .fl-hyb{top:auto;right:-9vw;bottom:calc(var(--H) * -.1);height:calc(var(--H) * .44)}
 }
 
 /* баннеры после первого экрана: 1440×300 */
