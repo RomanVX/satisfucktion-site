@@ -101,7 +101,8 @@ p{margin:0}
 .dots button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:width .3s}
 .dots button[aria-current=true]::before{width:22px;background:#fff}
-@media(max-width:600px){.slider{border-radius:14px;aspect-ratio:3/1}.track img{object-position:left center}.dots{bottom:0}}
+@media(max-width:600px){.slider{border-radius:14px;aspect-ratio:2/1}.dots{bottom:0}}
+.track picture{display:block;width:100%;height:100%}
 
 /* подбор + каталог */
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:28px}
@@ -642,13 +643,13 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
 /* ---------- баннеры: 1440×300, листаются сами и по стрелкам/свайпу ---------- */
 {
   const BANNERS = [
-    { img: 'images/banners/skazka.webp', alt: 'Набор для двоих «Ночная сказка»: шопер, съедобный гель и гибридный лубрикант', href: 'https://juicy-fruit-landing.onrender.com/' },
-    { img: 'images/banners/juicy.webp', alt: 'Сочный вкус и долгое удовольствие: съедобные лубриканты Juicy Fruit — клубника, вишня, малина', href: '#catalog', task: 'taste' },
-    { img: 'images/banners/lineup.webp', alt: 'Подберите лубрикант под свою задачу', href: '#catalog', task: 'cream' },
-    { img: 'images/banners/spray.webp', alt: 'Сочный вкус замораживает: линейка спреев Deep Throat с ледяными вкусами — клубника, бабл гам, ванильная карамель', href: '#catalog', task: 'oral' },
+    { img: 'images/banners/skazka.webp', m: 'images/banners/skazka-m.webp', alt: 'Набор для двоих «Ночная сказка»: шопер, съедобный гель и гибридный лубрикант', href: 'https://juicy-fruit-landing.onrender.com/' },
+    { img: 'images/banners/juicy.webp', m: 'images/banners/juicy-m.webp', alt: 'Сочный вкус и долгое удовольствие: съедобные лубриканты Juicy Fruit — клубника, вишня, малина', href: '#catalog', task: 'taste' },
+    { img: 'images/banners/lineup.webp', m: 'images/banners/lineup-m.webp', alt: 'Подберите лубрикант под свою задачу', href: '#catalog', task: 'cream' },
+    { img: 'images/banners/spray.webp', m: 'images/banners/spray-m.webp', alt: 'Сочный вкус замораживает: линейка спреев Deep Throat с ледяными вкусами — клубника, бабл гам, ванильная карамель', href: '#catalog', task: 'oral' },
   ];
   const track = document.getElementById('track'), dots = document.getElementById('dots'), slider = document.getElementById('slider');
-  track.innerHTML = BANNERS.map((b, i) => `<a href="${b.href}" aria-label="Баннер ${i+1} из ${BANNERS.length}"${b.task ? ` data-task="${b.task}"` : ''}${b.href[0]==='#' ? '' : ' rel="noopener"'}><img src="${b.img}" alt="${b.alt}" width="1440" height="300"${i ? ' loading="lazy"' : ''}></a>`).join('');
+  track.innerHTML = BANNERS.map((b, i) => `<a href="${b.href}" aria-label="Баннер ${i+1} из ${BANNERS.length}"${b.task ? ` data-task="${b.task}"` : ''}${b.href[0]==='#' ? '' : ' rel="noopener"'}><picture>${b.m ? `<source media="(max-width: 600px)" srcset="${b.m}" width="1200" height="600">` : ''}<img src="${b.img}" alt="${b.alt}" width="1440" height="300"${i ? ' loading="lazy"' : ''}></picture></a>`).join('');
   dots.innerHTML = BANNERS.map((b, i) => `<button type="button" aria-label="Баннер ${i+1}"></button>`).join('');
   const multi = BANNERS.length > 1;
   for (const el of [dots, document.getElementById('sPrev'), document.getElementById('sNext')]) el.hidden = !multi;
