@@ -58,11 +58,11 @@ p{margin:0}
 .brand:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
 
 /* первый экран */
-.hero{position:relative;overflow-x:clip;overflow-y:visible;text-align:center;min-height:min(780px,calc(100svh - 77px));display:flex;align-items:center;justify-content:center;padding-block:clamp(32px,4vw,56px)}
+.hero{position:relative;overflow-x:clip;overflow-y:visible;text-align:center;min-height:min(780px,calc(var(--vh,100svh) - 77px));display:flex;align-items:center;justify-content:center;padding-block:clamp(32px,4vw,56px)}
 .hero .txt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding-inline:max(4vw,16px)}
 .fl{position:absolute;pointer-events:none;height:auto;will-change:translate,scale,opacity,filter;backface-visibility:hidden}
 .brand img{will-change:scale}
-.hero{--H:min(780px,calc(100svh - 77px))}
+.hero{--H:min(780px,calc(var(--vh,100svh) - 77px))}
 .drips{position:absolute;top:calc(var(--H) * -.07);left:0;width:100%;height:calc(var(--H) * .64);z-index:0;pointer-events:none;overflow:hidden}
 @media(max-width:900px){.drips{height:calc(var(--H) * .45)}.fl{will-change:translate,scale,opacity}.topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.97)}}
 /* глубина: спрей (дальний) → raspberry → банка → hybrid (ближний, с размытием) */
@@ -76,7 +76,7 @@ p{margin:0}
 .hero .txt p.lead{margin-top:clamp(16px,1.8vw,24px);font:600 clamp(28px,2.9vw,40px)/1.12 var(--hand);color:var(--copper)}
 @media(max-width:900px){
   /* телефон: первый экран целиком, текст по центру, продукты по кругу */
-  .hero{--H:calc(100svh - 77px);min-height:var(--H);padding:0;margin-bottom:calc(100lvh - 100svh + 40px)}
+  .hero{--H:calc(var(--vh,100svh) - 77px);min-height:var(--H);padding:0;margin-bottom:calc(100lvh - 100svh + 40px)}
   .drips{top:calc(var(--H) * .02)}
   .fl-spray{left:7vw;top:calc(var(--H) * .06);height:calc(var(--H) * .17)}
   .fl-rasp{left:auto;right:11vw;top:calc(var(--H) * .05);height:calc(var(--H) * .22)}
@@ -495,6 +495,10 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
   const fls = [...document.querySelectorAll('.hero .fl')];
   const logo = document.querySelector('.brand img'), hero = document.querySelector('.hero'), txt = hero.querySelector('.txt');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // высота экрана фиксируется в px: во встроенных браузерах (Telegram и др.) окно меняет высоту при скрытии панели,
+  // и 100svh «прыгал» бы вместе с ним — а с ним размеры и места всех продуктов
+  const setVh = () => document.documentElement.style.setProperty('--vh', document.documentElement.clientHeight + 'px');
+  setVh();
   let pos = [], intros = [], idles = [];
   // глубина: lag > 0 — отстаёт от страницы (дальний), < 0 — обгоняет (ближний);
   // win — на каком отрезке прокрутки предмет летит в логотип: ближние долетают раньше, дальние позже
@@ -635,7 +639,16 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
     if (ST) { let rh, lastH = 0; new ResizeObserver(() => { const h = document.documentElement.scrollHeight; if (h === lastH) return; lastH = h; clearTimeout(rh); rh = setTimeout(measure, 200); }).observe(document.body); }
     // на телефоне resize прилетает при каждом скрытии/показе панели браузера во время скролла — пересчитываем только при смене ширины
     let rt, lastW = innerWidth; const touch = matchMedia('(pointer: coarse)').matches;
-    addEventListener('resize', () => { if (innerWidth === lastW && touch) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { softAll(); measure(); }, 150); });
+    // Telegram и др. меняют саму высоту окна (clientHeight), а шкала ScrollTimeline зависит от неё — пересобираем сразу, без задержки
+    let lastCH = document.documentElement.clientHeight;
+    addEventListener('resize', () => {
+      const ch = document.documentElement.clientHeight;
+      if (innerWidth === lastW && touch) {
+        if (ST && ch !== lastCH && !intros.some(a => a.playState === 'running' || a.playState === 'pending')) { lastCH = ch; sAnims.forEach(a => a.cancel()); sAnims = []; build(); }
+        return;
+      }
+      lastW = innerWidth; lastCH = ch; clearTimeout(rt); rt = setTimeout(() => { setVh(); softAll(); measure(); }, 150);
+    });
   }
 }
 </script>
