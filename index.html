@@ -101,7 +101,7 @@ p{margin:0}
 .dots button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:width .3s}
 .dots button[aria-current=true]::before{width:22px;background:#fff}
-@media(max-width:600px){.slider{border-radius:14px}.dots{bottom:0}}
+@media(max-width:600px){.slider{border-radius:14px;aspect-ratio:3/1}.track img{object-position:left center}.dots{bottom:0}}
 
 /* подбор + каталог */
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:28px}
@@ -482,11 +482,16 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
   const key = (el, o) => o[[...el.classList].find(c => c in o)];
   const clamp = v => Math.min(1, Math.max(0, v));
   // размытие ближних: data-blur — радиус в пикселях исходника, пересчитываем под размер на экране
+  // ширину не читаем на каждом кадре (это заставляет браузер пересчитывать вёрстку) — берём из кэша;
+  // радиус округляем до 0.25px и пишем, только когда он изменился: перерисовка размытия дорогая
   function soft(el, f){
-    const px = el.dataset.blur * el.offsetWidth / el.getAttribute('width') * f;
-    el.style.filter = px > 0.05 ? `blur(${px.toFixed(2)}px)` : 'none';
+    if (el._b == null) el._b = el.dataset.blur * el.offsetWidth / el.getAttribute('width');
+    const px = Math.round(el._b * f * 4) / 4;
+    if (px === el._px) return;
+    el._px = px;
+    el.style.filter = px > 0 ? `blur(${px}px)` : 'none';
   }
-  const softAll = () => fls.forEach(el => el.dataset.blur && soft(el, 1));
+  const softAll = () => fls.forEach(el => { if (el.dataset.blur){ el._b = null; el._px = null; soft(el, 1); } });
   softAll();
   if (still) addEventListener('resize', softAll);
   function measure(){
@@ -522,7 +527,8 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
       el.style.scale = String(k);
       el.style.opacity = String(1 - clamp((q - 0.7) / 0.3));
       // в полёте — поверх шапки (у неё z-index 20), порядок глубины сохраняется
-      el.style.zIndex = e > 0.001 ? String(30 + (c.z || 0)) : '';
+      const z = e > 0.001 ? String(30 + (c.z || 0)) : '';
+      if (el.style.zIndex !== z) el.style.zIndex = z;
       // ближние размыты; на первой половине полёта резкость возвращается
       if (el.dataset.blur) soft(el, 1 - clamp(q / 0.5));
     });
@@ -559,7 +565,9 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
     if (gate && !gate.hidden) document.getElementById('gateYes').addEventListener('click', intro, { once: true }); else intro();
     let raf = 0;
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 150); });
+    // на телефоне resize прилетает при каждом скрытии/показе панели браузера во время скролла — пересчитываем только при смене ширины
+    let rt, lastW = innerWidth; const touch = matchMedia('(pointer: coarse)').matches;
+    addEventListener('resize', () => { if (innerWidth === lastW && touch) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { softAll(); measure(); }, 150); });
   }
 }
 </script>
