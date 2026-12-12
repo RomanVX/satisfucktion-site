@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Satisfucktion интимная косметика</title>
+<meta name="claude:search" content="Одностраничный сайт бренда интимной косметики: каталог лубрикантов на водной основе, спреев и съедобных смазок с подбором по задаче и кнопками покупки на Wildberries и Ozon. Белый фон, фото флаконов в цветах упаковки, медный логотип. Похоже на витрину косметического бренда или лендинг-каталог 18+.">
+<meta name="description" content="SATISFUCKTION — лубриканты на водной основе с уходовыми компонентами: лактобактерии, гиалуроновая кислота, алоэ, эхинацея. Купить на Wildberries и Ozon. 18+">
+<meta name="robots" content="noindex, nofollow"><!-- черновик: не индексировать -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#fff;
+  --card:#fff;
+  --ink:#24150f;
+  --mute:#6e5b52;
+  --line:#ece4de;
+  --soft:#faf6f3;
+  --copper:#a95832;
+  --gold:linear-gradient(100deg,#eeae79 0%,#c27649 45%,#913c1e 100%);
+  --cream:#f6ebe2;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --disp:'Unbounded','Manrope',system-ui,sans-serif;
+  --hand:'Caveat',cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px)}
+h2{font-size:clamp(28px,3.8vw,44px)}
+h3{font-size:17px;font-weight:600;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.hand{font-family:var(--hand);font-size:26px;line-height:1;color:var(--copper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px var(--sans);text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit}
+.btn{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--gold) border-box;color:var(--copper)}
+.btn.fill{background:var(--gold) border-box;color:#fff;text-shadow:0 1px 1px rgba(90,30,10,.35);box-shadow:0 6px 18px -8px rgba(145,60,30,.6)}
+.btn:hover{filter:brightness(1.06)}.btn.fill:hover{box-shadow:0 8px 22px -8px rgba(145,60,30,.75)}
+.btn:focus-visible,.chip:focus-visible,.mp:focus-visible,summary:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+
+/* шапка */
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:10px max(4vw,16px);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateZ(0);isolation:isolate}
+.brand{display:block;border-radius:10px}
+.tag{font:600 clamp(22px,2vw,28px)/1 var(--hand);color:var(--copper)}
+.tacts{display:flex;justify-content:flex-end;gap:10px}
+.tacts .btn{min-height:42px;padding:0 18px;font-size:14px;gap:0}
+@media(max-width:560px){.tag{font-size:19px;line-height:1.05}.tacts .btn{padding:0 14px;font-size:13px}.tacts .lg{display:none}}
+.brand img{width:56px;height:56px}
+.age{font:800 13px var(--disp);border:2px solid currentColor;border-radius:8px;padding:4px 6px}
+.brand:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+
+/* первый экран */
+.hero{position:relative;overflow-x:clip;overflow-y:visible;text-align:center;min-height:min(780px,calc(100svh - 77px));display:flex;align-items:center;justify-content:center;padding-block:clamp(32px,4vw,56px)}
+.hero .txt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding-inline:max(4vw,16px)}
+.fl{position:absolute;pointer-events:none;height:auto;will-change:translate,scale,opacity,filter;backface-visibility:hidden}
+.brand img{will-change:scale}
+.hero{--H:min(780px,calc(100svh - 77px))}
+.drips{position:absolute;top:calc(var(--H) * -.07);left:0;width:100%;height:calc(var(--H) * .64);z-index:0;pointer-events:none;overflow:hidden}
+@media(max-width:900px){.drips{height:calc(var(--H) * .45)}}
+/* глубина: спрей (дальний) → raspberry → банка → hybrid (ближний, с размытием) */
+.fl-spray{z-index:1;left:17vw;top:calc(var(--H) * .05);height:calc(var(--H) * .2);width:auto;transform:rotate(28deg)}
+.fl-rasp{z-index:2;left:69vw;top:calc(var(--H) * .44);height:calc(var(--H) * .44);width:auto;transform:rotate(12deg)}
+.fl-fist{z-index:3;left:-3vw;top:calc(var(--H) * .38);width:min(31vw,calc(var(--H) * .74));transform:rotate(9deg)}
+.fl-hyb{z-index:4;right:1vw;top:calc(var(--H) * -.01);height:calc(var(--H) * 1.12);width:auto;transform:rotate(-9deg)}
+.hero h1{font-size:clamp(36px,5.6vw,76px);line-height:1.02;text-wrap:balance;hyphens:none;max-width:11em}
+.tw{display:inline-block;text-align:center;white-space:nowrap}
+.tw-w:empty::before{content:"\200b"}
+.hero .txt p.lead{margin-top:clamp(16px,1.8vw,24px);font:600 clamp(28px,2.9vw,40px)/1.12 var(--hand);color:var(--copper)}
+@media(max-width:900px){
+  .hero{display:block;min-height:0;padding:32px 0 64vw}
+  .fl-fist{top:auto;bottom:6vw;left:-8vw;width:58vw;transform:rotate(10deg)}
+  .fl-hyb{top:auto;bottom:-2vw;right:-4vw;height:66vw;transform:rotate(-9deg)}
+  .fl-rasp{top:auto;left:auto;right:30vw;bottom:10vw;height:34vw}
+  .fl-spray{left:4vw;top:8px;height:22vw}
+}
+
+/* баннеры после первого экрана: 1440×300 */
+.slider [hidden]{display:none}
+.promo{position:relative;z-index:4;padding-top:clamp(16px,3vw,40px)}
+.slider{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1440/300;background:#f4f4f4}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track a{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.track img{width:100%;height:100%;object-fit:cover;display:block}
+.track:focus-visible{outline:3px solid var(--copper);outline-offset:-3px}
+.snav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font:600 22px/1 var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14);opacity:0;transition:opacity .25s}
+.slider:hover .snav,.snav:focus-visible{opacity:1}
+.snav:focus-visible{outline:3px solid var(--copper)}
+.snav.prev{left:14px}.snav.next{right:14px}
+.dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center}
+.dots button{width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:width .3s}
+.dots button[aria-current=true]::before{width:22px;background:#fff}
+@media(max-width:600px){.slider{border-radius:14px}.dots{bottom:0}}
+
+/* подбор + каталог */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:28px}
+.head p{color:var(--mute);max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--gold) border-box;color:#fff;border-color:transparent;text-shadow:0 1px 1px rgba(90,30,10,.35)}
+.hint{min-height:26px;color:var(--mute);margin-bottom:24px;font-size:15px}
+.hint b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:22px;padding:0 20px 20px;overflow:hidden;border:1px solid var(--line)}
+.card[hidden]{display:none}
+.card .pic{margin:0 -20px 10px;aspect-ratio:4/5;display:grid;place-items:center;background:#f4f4f4;position:relative;overflow:hidden}
+.card .pic svg{height:70%;width:auto}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .pic img{transform:scale(1.04)}
+.card .ln{font-size:13px;font-weight:700;color:var(--mute)}
+.card .d{color:var(--mute);font-size:15px}
+.cbtn{position:absolute;bottom:12px;left:12px;z-index:4;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 6px 0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8);color:var(--ink);font:700 14px var(--sans);cursor:pointer;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 4px 14px rgba(40,20,10,.14)}
+.cbtn::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 17px/1 var(--sans);transition:transform .3s}
+.card.open .cbtn::after{transform:rotate(45deg)}
+.cbtn:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.comp{position:absolute;inset:8px;z-index:3;display:flex;flex-direction:column;gap:10px;padding:16px 14px 58px;border-radius:20px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 45%,rgba(255,255,255,.32));
+  -webkit-backdrop-filter:blur(16px) saturate(1.8) brightness(1.06);backdrop-filter:blur(16px) saturate(1.8) brightness(1.06);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 0 0 24px rgba(255,255,255,.28),0 18px 40px -18px rgba(40,20,10,.35);
+  transform:translateY(calc(100% + 12px));transition:transform .55s cubic-bezier(.2,.9,.25,1.12)}
+.comp::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.7),transparent 55%),radial-gradient(80% 40% at 100% 100%,rgba(255,255,255,.35),transparent 60%)}
+.card.open .comp{transform:none}
+.comp .ings{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px;flex:1}
+.comp .ings span{font-size:13px;line-height:1.3;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.55);color:var(--ink);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 2px 6px -3px rgba(40,20,10,.25)}
+.comp .ings span.hero-i{background:rgba(26,18,14,.82);color:#fff;border-color:rgba(26,18,14,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.comp{background:rgba(255,255,255,.95)}}
+.comp small{font-size:13px;color:var(--mute)}
+.card .buy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:10px}
+.mp{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;color:#fff}
+.mp.wb{background:#B84AFF}.mp.oz{background:#005DFF}
+.mp:hover{filter:brightness(1.12)}
+.tagnew{position:absolute;top:12px;right:12px;z-index:2;padding:6px 12px;border-radius:999px;background:#1fa45a;color:#fff;font:800 13px/1 var(--disp);letter-spacing:.04em}
+
+
+
+/* состав */
+.inside{background:var(--soft)}
+.inwrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:40px clamp(40px,6vw,96px)}
+.inhead{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:18px}
+.inhead>p{color:var(--mute);max-width:30em}
+.base{display:grid;grid-template-columns:1fr;margin-top:14px;border-top:1px solid var(--line)}
+.base>div{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}
+.base b{font:800 clamp(16px,1.3vw,18px)/1.2 var(--disp);color:var(--copper)}
+.base span{color:var(--mute);font-size:14px;line-height:1.45}
+.ilist{border-top:1px solid var(--line)}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 28px;padding:24px 16px;margin-inline:-16px;border-bottom:1px solid var(--line);border-radius:16px;transition:background .25s}
+.irow:hover{background:#fff}
+.irow h3{font:800 clamp(20px,2.2vw,28px)/1.1 var(--disp);margin-bottom:8px}
+.irow p{color:var(--mute);font-size:15px;max-width:42ch}
+.ith{display:flex;align-items:center;gap:8px}
+.th{flex:none;width:56px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#f4f4f4;border:1px solid var(--line);display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
+.irow:hover .th{box-shadow:0 6px 16px -8px rgba(40,20,10,.35)}
+.th:hover,.th:focus-visible{transform:translateY(-5px)}
+.th:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+.th img{width:100%;height:100%;object-fit:cover}
+.th svg{height:82%;width:auto}
+@media(max-width:860px){.inwrap{grid-template-columns:1fr}.inhead{position:static}.irow{grid-template-columns:1fr}.ith{flex-wrap:wrap}}
+
+/* вопросы */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font:600 24px/1 var(--disp);color:var(--copper);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--mute);max-width:62ch}
+@media(max-width:820px){.faq{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:32px}
+.foot-logo{width:140px;height:auto}
+footer .age{color:var(--copper);border-color:transparent;background:linear-gradient(var(--bg,#fff),var(--bg,#fff)) padding-box,var(--gold) border-box}
+@media(max-width:600px){footer .wrap{flex-direction:column;text-align:center}}
+
+/* 18+ */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(23,16,13,.94)}
+#gate[hidden]{display:none}
+#gate div{background:var(--bg);color:var(--ink);border-radius:24px;padding:32px;max-width:420px;text-align:center;display:grid;gap:16px;justify-items:center}
+#gate img{width:72px;height:72px}
+#gate h2{font-size:26px}
+#gate p{color:var(--mute)}
+#gate .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* появление блоков при прокрутке (включается скриптом; без него всё видно сразу) */
+.rv [data-rv]{opacity:0;translate:0 26px;transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1),scale .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv [data-rv=right]{translate:48px 0}
+.rv [data-rv=pop]{translate:0 18px;scale:.94}
+.rv [data-rv=chip]{translate:0 12px}
+.rv [data-rv].in{opacity:1;translate:none;scale:none}
+@media(prefers-reduced-motion:reduce){.rv [data-rv]{opacity:1;translate:none;scale:none;transition:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div>
+    <img src="images/logo.svg" alt="SATISFUCKTION">
+    <h2 id="gateT">Вам уже есть 18?</h2>
+    <p id="gateP">На сайте — товары для взрослых. Подтвердите возраст, чтобы продолжить.</p>
+    <div class="row">
+      <button class="btn fill" id="gateYes">Да, мне 18+</button>
+      <button class="btn" id="gateNo">Нет</button>
+    </div>
+  </div>
+</div>
+
+<div class="topbar">
+  <span class="tag">Интимная косметика</span>
+  <a class="brand" href="#top"><img src="images/logo.svg" alt="SATISFUCKTION" width="56" height="56"></a>
+  <div class="tacts"><a class="btn" href="#catalog">Подобрать<span class="lg">&nbsp;смазку</span></a></div>
+</div>
+
+<header class="hero" id="top">
+  <!-- белые подтёки как на этикетке: видны только по мягким серым теням на гранях -->
+  <svg class="drips" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+    <defs><filter id="dripSh" x="-5%" y="-5%" width="110%" height="130%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3a2a20" flood-opacity=".07"/>
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#3a2a20" flood-opacity=".06"/>
+    </filter></defs>
+    <path filter="url(#dripSh)" fill="#fff" d="M-60 -10 L-60 103.9 L-92.5 103.9 C-16.2 103.9 -31.5 211.2 60.0 211.2 C151.5 211.2 136.2 104.3 212.5 104.3 C288.8 104.3 273.5 198.6 365.0 198.6 C471.5 198.6 453.8 74.1 542.5 74.1 C631.2 74.1 613.5 188.0 720.0 188.0 C826.5 188.0 808.8 66.1 897.5 66.1 C986.2 66.1 968.5 202.6 1075.0 202.6 C1166.5 202.6 1151.2 104.3 1227.5 104.3 C1303.8 104.3 1288.5 219.2 1380.0 219.2 C1471.5 219.2 1456.2 99.9 1532.5 99.9 L1500 99.9 L1500 -10Z"/>
+  </svg>
+  <img class="fl fl-spray" src="images/web/fl-spray.webp" alt="" width="271" height="420">
+  <img class="fl fl-rasp" src="images/web/fl-rasp.webp" alt="" width="294" height="560">
+  <img class="fl fl-fist" src="images/web/fl-fist-s.webp" data-blur="2" alt="" width="724" height="459">
+  <img class="fl fl-hyb" src="images/web/fl-hybrid-s.webp" data-blur="3" alt="" width="258" height="1032">
+  <div class="txt">
+    <h1 aria-label="Лубриканты, которые ухаживают, работают, любят">Лубриканты, которые <span class="tw" aria-hidden="true"><span class="tw-w">ухаживают</span></span></h1>
+    <p class="lead">Вы думаете о близости.<br>Об остальном подумали мы.</p>
+  </div>
+</header>
+
+<section class="promo" aria-label="Наборы и предложения">
+  <div class="wrap">
+    <div class="slider" id="slider">
+      <div class="track" id="track" tabindex="0" aria-roledescription="карусель"></div>
+      <button class="snav prev" id="sPrev" type="button" aria-label="Предыдущий баннер">‹</button>
+      <button class="snav next" id="sNext" type="button" aria-label="Следующий баннер">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="catalog">
+  <div class="wrap">
+    <div class="head">
+      <h2>Каталог</h2>
+    </div>
+    <div class="chips" role="group" aria-label="Подбор по задаче" id="chips"></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+
+  </div>
+</section>
+
+<section class="band inside" id="inside">
+  <div class="wrap inwrap">
+    <div class="inhead">
+      <h2>Что внутри</h2>
+      <p>У каждой задачи — свой активный компонент. Нажмите на флакон, чтобы перейти к товару.</p>
+      <div class="base">
+        <div><b>Без парабенов</b><span>Ни в одном составе линейки нет парабенов. Свежесть средств сохраняют мягкие консерванты, бережные к чувствительной коже.</span></div>
+        <div><b>Совместимы</b><span>С презервативами и игрушками для взрослых из любых материалов.</span></div>
+        <div><b>Сертифицированы</b><span>Только высококачественные компоненты, прошедшие экспертизу.</span></div>
+        <div><b>Сделано в России</b><span>Вся линейка разработана и произведена в России, ООО «Биомед-Нутришн».</span></div>
+      </div>
+    </div>
+    <div class="ilist" id="ing"></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div>
+      <h2>Вопросы</h2>
+      <p style="color:var(--mute);margin-top:16px">Не нашли ответ — напишите нам в отзывах или вопросах на карточке товара.</p>
+    </div>
+    <div>
+      <details><summary>Чем отличаются три Classic LUBE?</summary><p>Красный флакон — с лактобактериями и pH 4.0, для женского комфорта. Чёрный — с гиалуроновой кислотой и алоэ, без отдушек и красителей: для сухой и чувствительной кожи. Зелёный — натуральная формула с ароматом табака и ванили.</p></details>
+      <details><summary>Какую смазку выбрать для анального секса?</summary><p>Для начала — Anal LUBE в синем флаконе: крем-гель с эхинацеей и ионами серебра, 100 мл. Для фистинга и интенсивных практик — Fisting LUBE в банке 200 или 500 мл: текстура плотнее, скольжение дольше.</p></details>
+      <details><summary>Что значит «гибридная» смазка?</summary><p>Hybrid LUBE соединяет водную основу с кокосовым маслом. Скольжение держится дольше, чем у обычной водной смазки, а смывается она всё так же водой. Ментол даёт лёгкий холодок.</p></details>
+      <details><summary>Как пользоваться спреем Deep Throat?</summary><p>Распылите 3–5 доз в рот и подождите 30–60 секунд. Ментол охлаждает и снижает дискомфорт в горле, ксилит усиливает слюноотделение. Флакон 15 мл — размером с банковскую карту.</p></details>
+      <details><summary>Juicy Fruit можно глотать?</summary><p>Да, это съедобный лубрикант на водной основе со вкусом клубники, вишни или малины. Подходит для оральных ласк, вагинального и анального секса, совместим с презервативами и игрушками.</p></details>
+      <details><summary>Есть ли противопоказания?</summary><p>Не наносите на повреждённую кожу. Exciting LUBE и Hybrid LUBE с разогревом и холодком начинайте с небольшого количества. При дискомфорте прекратите использование и смойте средство водой.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="foot-logo" src="images/biomed-logo.svg" alt="Biomed Nutrition" width="582" height="163">
+    <span>Производитель ООО «Биомед-Нутришн» · Россия</span>
+    <span class="age">18+</span>
+  </div>
+</footer>
+
+<script>
+{
+const WB = nm => `https://www.wildberries.ru/catalog/${nm}/detail.aspx`;
+const OZ = s => /^\d+$/.test(s) ? `https://www.ozon.ru/product/${s}/` : `https://www.ozon.ru/search/?text=${encodeURIComponent(s)}`;
+
+const BASE = 'вода, молочная кислота, натуральный ароматизатор, пантенол, гидроксиэтилцеллюлоза, пропиленгликоль, глицерин, L-аргинин, кофеин, бетаин, бензиловый спирт';
+const FIST = 'aqua, propylene glycol, isopropyl palmitate, glyceryl stearate, ceteareth-20, ceteareth-12, cetearyl alcohol, cetyl palmitate, glycerin, D-panthenol, L-arginine, caffeine, betaine, benzyl alcohol, glyceryl laurate, BHT, hydroxyethylcellulose, Echinacea purpurea extract, colloidal silver, lactic acid';
+const SPRAY = 'aqua, propylene glycol, glycerin, menthol, xylitol, sodium benzoate, potassium sorbate, citric acid, Panax ginseng root extract, Turnera diffusa leaf extract, aroma';
+const JUICY = 'aqua, vegetable glycerin, hydroxyethylcellulose, D-panthenol, allantoin, sodium sorbate, lactic acid, food flavour';
+
+// kind: pump | jar | spray | juicy ; t — задачи для подбора
+const P = [
+ {id:'ST-01',hi:/лактобакт/i,img:'st01',line:'Classic LUBE',vol:'100 мл',c:'#d6336c',kind:'pump',name:'Смазка с лактобактериями',key:'Лактобактерии, pH 4.0',d:'Крем-гель для женского комфорта: мягко устраняет сухость и поддерживает естественную среду.',t:['cream','daily','dry','classic'],wb:438924700,oz:'2288246098',comp:'вода, молочная кислота, лактобактерии, натуральный ароматизатор, пантенол, гидроксиэтилцеллюлоза, пропиленгликоль, глицерин, L-аргинин, кофеин, бетаин, бензиловый спирт'},
+ {id:'ST-05',hi:/гиалурон|алоэ/i,img:'st05',line:'Classic LUBE',vol:'100 мл',c:'#2b2427',kind:'pump',name:'Увлажняющая смазка',key:'Гиалуроновая кислота и алоэ',d:'Гель без отдушек и красителей. Долго увлажняет, подходит для чувствительной кожи.',t:['gel','daily','dry','classic'],wb:438944459,oz:'2288246198',comp:'вода, экстракт алоэ, гиалуроновая кислота, пантенол, бензоат натрия, сорбат калия, глицерин, целлюлозная камедь, гидроксиэтилцеллюлоза'},
+ {id:'ST-04',hi:/ванил/i,img:'st04',line:'Classic LUBE',vol:'100 мл',c:'#2f9e57',kind:'pump',name:'Натуральная смазка',key:'Аромат табака и ванили',d:'Гипоаллергенный крем-гель с эфирным маслом ванили — для любых форм близости.',t:['cream','daily','classic'],wb:438937810,oz:'2288246179',comp:'вода, молочная кислота, эфирное масло ванили, пантенол, гидроксиэтилцеллюлоза, пропиленгликоль, глицерин, L-аргинин, кофеин, бетаин, бензиловый спирт'},
+ {id:'ST-02',hi:/перц|акмелл/i,img:'st02',line:'Exciting LUBE',vol:'100 мл',c:'#7b4bb3',kind:'pump',name:'Возбуждающая смазка',key:'Акмелла и кайенский перец',d:'Мягко разогревает и усиливает чувствительность. Без парабенов, силиконов и красителей.',t:['cream','excite','classic'],wb:438952353,oz:'2288246125',comp:'вода, молочная кислота, экстракт кайенского перца, экстракт цветков акмеллы, натуральный ароматизатор, пантенол, гидроксиэтилцеллюлоза, пропиленгликоль, глицерин, L-аргинин, кофеин, бетаин, бензиловый спирт'},
+ {id:'ST-06',hi:/кокос|алоэ/i,img:'st06',line:'Hybrid LUBE',vol:'100 мл',c:'#f0701e',kind:'pump',name:'Гибридная смазка',key:'Кокосовое масло, алоэ, ментол',d:'Вода плюс масло: скольжение держится дольше, а смывается всё так же водой.',t:['cream','daily','long','classic'],wb:438964592,oz:'2288246035',comp:'вода, молочная кислота, кокосовое масло, экстракт алоэ, натуральный ароматизатор, пантенол, гидроксиэтилцеллюлоза, пропиленгликоль, глицерин, L-аргинин, кофеин, бетаин, бензиловый спирт'},
+ {id:'ST-03',hi:/эхинац|серебр/i,img:'st03',line:'Anal LUBE',vol:'100 мл',c:'#2463c9',kind:'pump',name:'Анальная смазка',key:'Эхинацея и ионы серебра',d:'Расслабляющий крем-гель с контролируемым скольжением. Бережёт нежную кожу.',t:['cream','anal'],wb:438958894,oz:'2288246256',comp:'вода, молочная кислота, экстракт эхинацеи, коллоидное серебро, натуральный ароматизатор, пантенол, гидроксиэтилцеллюлоза, пропиленгликоль, глицерин, L-аргинин, кофеин, бетаин, бензиловый спирт'},
+ {id:'ST-07',img:'st07',hi:/echinacea|silver/i,line:'Fisting LUBE',vol:'500 мл',c:'#1d5fd0',kind:'jar',h:1,name:'Смазка для фистинга',key:'Эхинацея и ионы серебра',d:'Плотный бархатистый гель-крем для фистинга и интенсивного анального секса.',t:['cream','anal','fist','long'],wb:438969508,oz:'2288262060',comp:FIST},
+ {id:'ST-14',img:'st14',hi:/echinacea|silver/i,line:'Fisting LUBE',vol:'200 мл',c:'#3d7be0',kind:'jar',h:.72,name:'Смазка для фистинга',key:'Эхинацея и ионы серебра',d:'Та же формула в банке поменьше — удобно попробовать.',t:['cream','anal','fist'],wb:1503595696,oz:'5733437516',comp:FIST},
+ {id:'ST-08',nw:1,img:'st08',hi:/menthol|xylitol|ginseng|turnera/i,line:'Deep Throat',vol:'15 мл',c:'#e23b57',kind:'spray',fl:'Ледяная клубника',name:'Спрей для минета',key:'Ментол, ксилит, женьшень',d:'Охлаждает и снижает дискомфорт в горле. Без сахара и спирта.',t:['oral'],wb:2294272134,oz:'SATISFUCKTION Deep Throat спрей клубника 15 мл',comp:SPRAY},
+ {id:'ST-09',nw:1,img:'st09',hi:/menthol|xylitol|ginseng|turnera/i,line:'Deep Throat',vol:'15 мл',c:'#c07a3e',kind:'spray',fl:'Ванильная карамель',name:'Спрей для минета',key:'Ментол, ксилит, женьшень',d:'Охлаждает и снижает дискомфорт в горле. Без сахара и спирта.',t:['oral'],wb:2294272135,oz:'SATISFUCKTION Deep Throat спрей ванильная карамель 15 мл',comp:SPRAY},
+ {id:'ST-10',nw:1,img:'st10',hi:/menthol|xylitol|ginseng|turnera/i,line:'Deep Throat',vol:'15 мл',c:'#f06aa8',kind:'spray',fl:'Бабл гам',name:'Спрей для минета',key:'Ментол, ксилит, женьшень',d:'Охлаждает и снижает дискомфорт в горле. Без сахара и спирта.',t:['oral'],wb:2294272136,oz:'SATISFUCKTION Deep Throat спрей бабл гам 15 мл',comp:SPRAY},
+ {id:'ST-11',nw:1,img:'st11',hi:/panthenol|allantoin/i,line:'Juicy Fruit',vol:'300 мл',c:'#e5332a',kind:'juicy',fl:'Клубника',name:'Съедобная смазка',key:'Вкус клубники',d:'Густая ягодная смазка для оральных ласк и не только. Совместима с презервативами.',t:['gel','oral','taste','daily','classic'],wb:2375593537,oz:'SATISFUCKTION Juicy Fruit клубника 300 мл',comp:JUICY},
+ {id:'ST-12',nw:1,img:'st12',hi:/panthenol|allantoin/i,line:'Juicy Fruit',vol:'300 мл',c:'#8e1838',kind:'juicy',fl:'Вишня',name:'Съедобная смазка',key:'Вкус вишни',d:'Густая ягодная смазка для оральных ласк и не только. Совместима с презервативами.',t:['gel','oral','taste','daily','classic'],wb:2375593538,oz:'SATISFUCKTION Juicy Fruit вишня 300 мл',comp:JUICY},
+ {id:'ST-13',nw:1,img:'st13',hi:/panthenol|allantoin/i,line:'Juicy Fruit',vol:'300 мл',c:'#d6246e',kind:'juicy',fl:'Малина',name:'Съедобная смазка',key:'Вкус малины',d:'Густая ягодная смазка для оральных ласк и не только. Совместима с презервативами.',t:['gel','oral','taste','daily','classic'],wb:2375593539,oz:'SATISFUCKTION Juicy Fruit малина 300 мл',comp:JUICY},
+];
+
+const TASKS = [
+ ['all','Все'],['gel','Гелевые'],['cream','Гель-кремовые'],['daily','На каждый день'],['dry','От сухости'],['excite','Для возбуждения'],
+ ['long','Долгое скольжение'],['classic','Классический секс'],['anal','Анальный секс'],['fist','Фистинг'],['oral','Оральный секс'],['taste','Смазки со вкусом']
+];
+
+/* ---------- рисованные флаконы ---------- */
+let uid = 0;
+const logo = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})"><rect width="44" height="40" rx="5" fill="url(#cu)"/><g fill="#fff" font-family="Unbounded,Manrope,sans-serif" font-weight="800" font-size="10.5" text-anchor="middle"><text x="22" y="13">SATIS</text><text x="22" y="24.5">FUCK</text><text x="22" y="36">-TION</text></g></g>`;
+const defs = id => `<defs><linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#eeae79"/><stop offset="1" stop-color="#913c1e"/></linearGradient><linearGradient id="w${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbf8f6"/><stop offset="1" stop-color="#ddd4ce"/></linearGradient></defs>`;
+const wave = (x,y,w,a) => { // волна-подтёк, как на этикетке
+  const n = 4, s = w/n; let d = `M${x} ${y}`;
+  for (let i=0;i<n;i++) d += ` q${s/4} ${i%2?a:-a} ${s/2} 0 t${s/2} 0`;
+  return d;
+};
+
+function bottle(p){
+  const id = ++uid, c = p.c;
+  if (p.kind==='pump') return `<svg viewBox="0 0 120 300" role="img" aria-label="${p.line}">${defs(id)}
+   <clipPath id="b${id}"><rect x="16" y="66" width="88" height="226" rx="20"/></clipPath>
+   <ellipse cx="60" cy="294" rx="46" ry="6" fill="#000" opacity=".12"/>
+   <path d="M50 14h26v8h-26z" fill="#ece6e1"/><path d="M76 14h22a4 4 0 0 1 4 4v4h-26z" fill="#ddd4ce"/>
+   <rect x="46" y="20" width="28" height="22" rx="3" fill="url(#w${id})"/>
+   <rect x="38" y="40" width="44" height="28" rx="5" fill="url(#w${id})" stroke="#e2d9d3"/>
+   <rect x="16" y="66" width="88" height="226" rx="20" fill="url(#w${id})"/>
+   <g clip-path="url(#b${id})"><path d="${wave(16,220,88,10)} V300 H16Z" fill="${c}"/><rect x="82" y="66" width="22" height="226" fill="#000" opacity=".06"/><rect x="24" y="76" width="7" height="200" rx="3.5" fill="#fff" opacity=".9"/></g>
+   ${logo(38,98,1)}
+   <text x="60" y="164" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="10" fill="${c}">${p.line.split(' ')[0].toUpperCase()}</text>
+   <text x="60" y="190" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="22" fill="${c}">LUBE</text>
+   <text x="60" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="11" fill="#fff">${p.vol}</text></svg>`;
+  if (p.kind==='jar'){ const h = Math.round(150*p.h), y = 190-h;
+   return `<svg viewBox="0 0 200 210" role="img" aria-label="${p.line} ${p.vol}">${defs(id)}
+   <clipPath id="b${id}"><rect x="18" y="${y}" width="164" height="${h}" rx="14"/></clipPath>
+   <ellipse cx="100" cy="196" rx="88" ry="8" fill="#000" opacity=".12"/>
+   <rect x="18" y="${y}" width="164" height="${h}" rx="14" fill="url(#w${id})"/>
+   <g clip-path="url(#b${id})"><path d="${wave(18,190-h*.28,164,9)} V200 H18Z" fill="${c}"/><rect x="150" y="${y}" width="32" height="${h}" fill="#000" opacity=".06"/></g>
+   <rect x="12" y="${y-26}" width="176" height="30" rx="8" fill="url(#w${id})" stroke="#e2d9d3"/>
+   <rect x="20" y="${y-20}" width="6" height="18" rx="3" fill="#fff"/>
+   ${logo(34,y+14,h>120?1.1:.9)}
+   <text x="${h>120?128:118}" y="${y+34}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="${h>120?14:12}" fill="${c}">FISTING</text>
+   <text x="${h>120?128:118}" y="${y+(h>120?58:54)}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="${h>120?24:20}" fill="${c}">LUBE</text></svg>`;}
+  if (p.kind==='spray') return `<svg viewBox="0 0 120 260" role="img" aria-label="Deep Throat ${p.fl}">${defs(id)}
+   <clipPath id="b${id}"><rect x="22" y="70" width="76" height="176" rx="14"/></clipPath>
+   <ellipse cx="60" cy="250" rx="40" ry="5" fill="#000" opacity=".12"/>
+   <rect x="46" y="28" width="28" height="24" rx="6" fill="url(#w${id})" stroke="#e2d9d3"/><rect x="72" y="36" width="10" height="5" rx="2" fill="#cfc5be"/>
+   <rect x="40" y="50" width="40" height="22" rx="4" fill="#efe8e3"/>
+   <rect x="22" y="70" width="76" height="176" rx="14" fill="${c}"/>
+   <g clip-path="url(#b${id})"><path d="${wave(22,190,76,8)} V250 H22Z" fill="#fff" opacity=".92"/><rect x="80" y="70" width="18" height="176" fill="#000" opacity=".12"/><rect x="28" y="80" width="6" height="150" rx="3" fill="#fff" opacity=".35"/></g>
+   ${logo(39,86,.95)}
+   <text x="60" y="152" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="11" fill="#fff">DEEP</text>
+   <text x="60" y="168" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="11" fill="#fff">THROAT</text>
+   <text x="60" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="11" fill="${c}">15 мл</text></svg>`;
+  return `<svg viewBox="0 0 120 300" role="img" aria-label="Juicy Fruit ${p.fl}">${defs(id)}
+   <clipPath id="b${id}"><path d="M22 92q0-18 18-22h40q18 4 18 22v186q0 14-14 14H36q-14 0-14-14z"/></clipPath>
+   <ellipse cx="60" cy="294" rx="44" ry="6" fill="#000" opacity=".12"/>
+   <rect x="38" y="20" width="44" height="40" rx="8" fill="${c}"/><rect x="38" y="20" width="44" height="10" rx="5" fill="#000" opacity=".18"/>
+   <rect x="44" y="56" width="32" height="16" fill="#efe8e3"/>
+   <path d="M22 92q0-18 18-22h40q18 4 18 22v186q0 14-14 14H36q-14 0-14-14z" fill="${c}"/>
+   <g clip-path="url(#b${id})"><path d="${wave(22,118,76,9)} V300 H22Z" fill="#fff" opacity=".95"/><path d="${wave(22,236,76,9)} V300 H22Z" fill="${c}"/><rect x="80" y="60" width="18" height="240" fill="#000" opacity=".12"/></g>
+   ${logo(38,128,1)}
+   <text x="60" y="190" text-anchor="middle" font-family="Caveat,cursive" font-weight="600" font-size="24" fill="${c}">Juicy Fruit</text>
+   <text x="60" y="212" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="11" fill="${c}">${p.fl.toLowerCase()}</text>
+   <text x="60" y="268" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="11" fill="#fff">300 мл</text></svg>`;
+}
+
+
+/* ---------- каталог ---------- */
+const grid = document.getElementById('grid');
+grid.innerHTML = P.map(p => `<article class="card" id="${p.id}" style="--c:${p.c}" data-t="${p.t.join(' ')}">
+  <div class="pic">${p.img ? `<img src="images/web/${p.img}.webp?v=2" alt="${p.line} ${p.vol}, ${p.name.toLowerCase()}" width="720" height="900" loading="lazy">` : bottle(p)}
+    ${p.nw ? '<span class="tagnew">NEW</span>' : ''}
+    <button class="cbtn" type="button" aria-expanded="false" aria-controls="comp-${p.id}">Состав</button>
+    <div class="comp" id="comp-${p.id}" role="region" aria-label="Состав: ${p.line}" inert>
+      <div class="ings">${p.comp.split(/,\s*/).map(x => `<span${p.hi && p.hi.test(x) ? ' class="hero-i"' : ''}>${x}</span>`).join('')}</div>
+      ${p.hi ? '<small>Тёмным выделены главные компоненты</small>' : ''}
+    </div></div>
+  <p class="ln">${p.line}${p.fl?' · '+p.fl:''} · ${p.vol}</p>
+  <h3>${p.name}</h3>
+  <p class="d">${p.d}</p>
+  <div class="buy"><a class="mp wb" href="${WB(p.wb)}" rel="noopener">Wildberries</a><a class="mp oz" href="${OZ(p.oz)}" rel="noopener">Ozon</a></div>
+</article>`).join('');
+
+const chips = document.getElementById('chips'), hint = document.getElementById('hint');
+chips.innerHTML = TASKS.map(([k,l]) => `<button class="chip" id="t-${k}" data-k="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+const word = n => n%10===1&&n%100!==11 ? 'средство' : (n%10>=2&&n%10<=4&&(n%100<10||n%100>=20) ? 'средства' : 'средств');
+function pick(k){
+  let n = 0;
+  for (const c of grid.children){ const on = k==='all' || c.dataset.t.split(' ').includes(k); c.hidden = !on; if (on) n++; }
+  for (const b of chips.children) b.setAttribute('aria-pressed', b.dataset.k===k);
+  hint.innerHTML = k==='all' ? `Вся линейка — <b>${n} ${word(n)}</b>` : `${TASKS.find(t=>t[0]===k)[1]}: <b>${n} ${word(n)}</b>`;
+  try { sessionStorage.setItem('sf-task', k); } catch(e){}
+}
+chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.k); });
+// состав выезжает поверх фото — размер карточки не меняется
+function comp(card, on){
+  card.classList.toggle('open', on);
+  card.querySelector('.cbtn').setAttribute('aria-expanded', on);
+  card.querySelector('.comp').inert = !on;
+}
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.cbtn'); if (!b) return;
+  const card = b.closest('.card');
+  comp(card, !card.classList.contains('open'));
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const c of grid.querySelectorAll('.card.open')) comp(c, false); });
+let saved = 'all'; try { saved = sessionStorage.getItem('sf-task') || 'all'; } catch(e){}
+pick(TASKS.some(t => t[0]===saved) ? saved : 'all');
+
+/* ---------- состав ---------- */
+const ING = [
+ ['Лактобактерии','Помогают держать кислотность pH 4.0 — как у здоровой микрофлоры — и защищают от раздражения.',['ST-01']],
+ ['Гиалуроновая кислота','Удерживает влагу и сохраняет эластичность кожи, поэтому увлажнение длится дольше.',['ST-05']],
+ ['Алоэ вера','Успокаивает и увлажняет чувствительную кожу.',['ST-05','ST-06']],
+ ['Эхинацея и ионы серебра','Эхинацея поддерживает упругость тканей, серебро даёт антисептическую защиту.',['ST-03','ST-07','ST-14']],
+ ['Акмелла и кайенский перец','Мягко разогревают кожу и усиливают чувствительность.',['ST-02']],
+ ['Кокосовое масло','Питает кожу и продлевает скольжение в гибридной формуле.',['ST-06']],
+ ['Женьшень и дамиана','Растительные экстракты в спреях Deep Throat вместе с ментолом и ксилитом.',['ST-08','ST-09','ST-10']],
+ ['Пантенол и аллантоин','Смягчают кожу. Пантенол — в лубрикантах линейки, аллантоин — в Juicy Fruit.',['ST-11','ST-12','ST-13']],
+];
+const thumb = p => `<a class="th" href="#${p.id}" data-go="${p.id}" title="${p.line}${p.fl ? ' · ' + p.fl : ''} · ${p.vol}" aria-label="${p.line}${p.fl ? ', ' + p.fl : ''}, ${p.vol}">${p.img ? `<img src="images/web/${p.img}.webp?v=2" alt="" loading="lazy">` : bottle(p)}</a>`;
+document.getElementById('ing').innerHTML = ING.map(([h,t,ids]) => `<div class="irow"><div><h3>${h}</h3><p>${t}</p></div><div class="ith">${ids.map(i => thumb(P.find(x => x.id===i))).join('')}</div></div>`).join('');
+document.getElementById('ing').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; const c = document.getElementById(a.dataset.go); if (c.hidden) pick('all'); });
+
+/* ---------- 18+ ---------- */
+const gate = document.getElementById('gate');
+let ok = false; try { ok = localStorage.getItem('sf-18')==='1'; } catch(e){}
+if (!ok){ gate.hidden = false; document.getElementById('gateYes').focus(); }
+document.getElementById('gateYes').addEventListener('click', () => { try { localStorage.setItem('sf-18','1'); } catch(e){} gate.hidden = true; });
+document.getElementById('gateNo').addEventListener('click', () => { document.getElementById('gateP').textContent = 'Сайт доступен только совершеннолетним. Возвращайтесь, когда исполнится 18.'; });
+}
+</script>
+<script>
+/* ---------- анимация лубрикантов: въезжают с боков, при скролле улетают в логотип ---------- */
+{
+  const fls = [...document.querySelectorAll('.hero .fl')];
+  const logo = document.querySelector('.brand img'), hero = document.querySelector('.hero'), txt = hero.querySelector('.txt');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = [], intros = [], idles = [];
+  // глубина: lag > 0 — отстаёт от страницы (дальний), < 0 — обгоняет (ближний);
+  // win — на каком отрезке прокрутки предмет летит в логотип: ближние долетают раньше, дальние позже
+  const depth = { 'fl-spray': 0.5, 'fl-rasp': 0.25, 'fl-fist': -0.2, 'fl-hyb': -0.35 };
+  const win = { 'fl-spray': [0.25, 1], 'fl-rasp': [0.15, 0.85], 'fl-fist': [0.05, 0.7], 'fl-hyb': [0, 0.6] };
+  const bob = { 'fl-spray': ['0px -8px', '-3deg', 2900], 'fl-rasp': ['0px -10px', '2deg', 3600], 'fl-fist': ['0px -12px', '1.6deg', 3400], 'fl-hyb': ['0px -16px', '-1.2deg', 4100] }; // парение
+  const key = (el, o) => o[[...el.classList].find(c => c in o)];
+  const clamp = v => Math.min(1, Math.max(0, v));
+  // размытие ближних: data-blur — радиус в пикселях исходника, пересчитываем под размер на экране
+  function soft(el, f){
+    const px = el.dataset.blur * el.offsetWidth / el.getAttribute('width') * f;
+    el.style.filter = px > 0.05 ? `blur(${px.toFixed(2)}px)` : 'none';
+  }
+  const softAll = () => fls.forEach(el => el.dataset.blur && soft(el, 1));
+  softAll();
+  if (still) addEventListener('resize', softAll);
+  function measure(){
+    // во время въезда координаты искажены — ждём его окончания
+    const running = intros.filter(a => a.playState === 'running' || a.playState === 'pending');
+    if (running.length) { Promise.all(running.map(a => a.finished.catch(() => {}))).then(measure); return; }
+    const saved = idles.map(a => { const t = a.currentTime; a.currentTime = 0; return t; });   // парение в ноль на время замера
+    for (const el of fls){ el.style.translate = 'none'; el.style.scale = 'none'; el.style.zIndex = ''; }
+    // центр в вёрстке (без transform) и сдвиг, который даёт CSS-transform (translateY(-50%) и т.п.):
+    // scale применяется к этому сдвигу, поэтому при уменьшении его нужно учитывать
+    const H = hero.getBoundingClientRect();
+    pos = fls.map(el => {
+      const r = el.getBoundingClientRect();
+      const lx = H.left + el.offsetLeft + el.offsetWidth/2, ly = H.top + scrollY + el.offsetTop + el.offsetHeight/2;
+      const vx = r.left + r.width/2 - lx, vy = r.top + r.height/2 + scrollY - ly;
+      return { lx, ly, vx, vy, x: lx + vx, y: ly + vy, z: parseInt(getComputedStyle(el).zIndex) || 0 };
+    });
+    idles.forEach((a, i) => { a.currentTime = saved[i]; });
+    draw();
+  }
+  function draw(){
+    const p = clamp(scrollY / (hero.offsetHeight * 0.8));
+    txt.style.translate = `0px ${-scrollY * 0.18}px`;      // заголовок уходит чуть быстрее страницы
+    const L = logo.getBoundingClientRect(), lx = L.left + L.width/2, ly = L.top + L.height/2;
+    fls.forEach((el, i) => {
+      const c = pos[i], [a, b] = key(el, win) || [0.2, 1];
+      const q = clamp((p - a) / (b - a)), e = q * q * (3 - 2 * q);   // свой отрезок полёта у каждого
+      const lag = scrollY * (key(el, depth) || 0) * (1 - e);         // дальние отстают, ближние обгоняют страницу
+      const k = 1 - 0.94 * e;
+      const tx = c.x + (lx - c.x) * e, ty = (c.y - scrollY) + (ly - (c.y - scrollY)) * e + lag;
+      const ax = c.lx + c.vx * k, ay = c.ly - scrollY + c.vy * k;
+      el.style.translate = `${tx - ax}px ${ty - ay}px`;
+      el.style.scale = String(k);
+      el.style.opacity = String(1 - clamp((q - 0.7) / 0.3));
+      // в полёте — поверх шапки (у неё z-index 20), порядок глубины сохраняется
+      el.style.zIndex = e > 0.001 ? String(30 + (c.z || 0)) : '';
+      // ближние размыты; на первой половине полёта резкость возвращается
+      if (el.dataset.blur) soft(el, 1 - clamp(q / 0.5));
+    });
+    logo.style.scale = String(1 + 0.12 * Math.sin(Math.PI * clamp((p - 0.45) / 0.55)));
+  }
+  // всегда открываем страницу с самого верха (браузер иначе восстанавливает прошлую прокрутку)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) scrollTo(0, 0);
+  if (!still && fls.length){
+    measure();
+    const intro = () => {
+      if (scrollY > 40) { fls.forEach(el => idle(el, 0)); return; }
+      // банка въезжает слева, Hybrid — справа; мягкое торможение без пружины
+      const from = { 'fl-spray': ['-18vw -24vh', '-30deg'], 'fl-rasp': ['22vw 26vh', '18deg'], 'fl-fist': ['-38vw 8vh', '-16deg'], 'fl-hyb': ['34vw -6vh', '12deg'] };
+      fls.forEach((el, i) => {
+        const [t, r] = from[[...el.classList].find(c => from[c])] || ['0 40px', '0deg'];
+        const d = 200 + i * 180;
+        // composite:add — въезд прибавляется к положению от скролла, поэтому в конце нет рывка
+        intros.push(
+          el.animate([{ translate: t, rotate: r }, { translate: '0px 0px', rotate: '0deg' }],
+            { duration: 1400, delay: d, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards', composite: 'add' }),
+          el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: d, easing: 'ease-out', fill: 'backwards' }));
+        idle(el, d + 1100);
+      });
+    };
+    // парение: бесконечно покачивается, прибавляясь к остальному движению
+    function idle(el, delay){
+      const [t, r, ms] = key(el, bob) || ['0px -10px', '1deg', 3600];
+      idles.push(el.animate([{ translate: '0px 0px', rotate: '0deg' }, { translate: t, rotate: r }],
+        { duration: ms, delay, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', composite: 'add' }));
+    }
+    // при первом визите сначала окно 18+, анимация — после подтверждения
+    const gate = document.getElementById('gate');
+    if (gate && !gate.hidden) document.getElementById('gateYes').addEventListener('click', intro, { once: true }); else intro();
+    let raf = 0;
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 150); });
+  }
+}
+</script>
+<script>
+/* ---------- баннеры: 1440×300, листаются сами и по стрелкам/свайпу ---------- */
+{
+  const BANNERS = [
+    { img: 'images/banners/skazka.webp', alt: 'Набор для двоих «Ночная сказка»: шопер, съедобный гель и гибридный лубрикант', href: 'https://juicy-fruit-landing.onrender.com/' },
+    { img: 'images/banners/juicy.webp', alt: 'Сочный вкус и долгое удовольствие: съедобные лубриканты Juicy Fruit — клубника, вишня, малина', href: '#catalog', task: 'taste' },
+    { img: 'images/banners/lineup.webp', alt: 'Подберите лубрикант под свою задачу', href: '#catalog', task: 'cream' },
+    { img: 'images/banners/spray.webp', alt: 'Сочный вкус замораживает: линейка спреев Deep Throat с ледяными вкусами — клубника, бабл гам, ванильная карамель', href: '#catalog', task: 'oral' },
+  ];
+  const track = document.getElementById('track'), dots = document.getElementById('dots'), slider = document.getElementById('slider');
+  track.innerHTML = BANNERS.map((b, i) => `<a href="${b.href}" aria-label="Баннер ${i+1} из ${BANNERS.length}"${b.task ? ` data-task="${b.task}"` : ''}${b.href[0]==='#' ? '' : ' rel="noopener"'}><img src="${b.img}" alt="${b.alt}" width="1440" height="300"${i ? ' loading="lazy"' : ''}></a>`).join('');
+  dots.innerHTML = BANNERS.map((b, i) => `<button type="button" aria-label="Баннер ${i+1}"></button>`).join('');
+  const multi = BANNERS.length > 1;
+  for (const el of [dots, document.getElementById('sPrev'), document.getElementById('sNext')]) el.hidden = !multi;
+  const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({ left: ((i + BANNERS.length) % BANNERS.length) * track.clientWidth });
+  const mark = () => [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === cur()));
+  track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  // баннер с task сразу включает нужный фильтр каталога
+  // внутренние баннеры: включаем фильтр и прокручиваем так, чтобы первый ряд карточек был виден целиком
+  const absTop = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  track.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    e.preventDefault();
+    if (a.dataset.task) document.getElementById('t-' + a.dataset.task)?.click();
+    requestAnimationFrame(() => {
+      const bar = document.querySelector('.topbar').offsetHeight + 12;
+      const chips = absTop(document.getElementById('chips'));
+      const card = [...document.querySelectorAll('#grid .card')].find(c => c.offsetParent);
+      let y = chips - bar;
+      if (card) {
+        const top = absTop(card), bottom = top + card.offsetHeight;
+        y = Math.max(y, bottom - innerHeight + 16);   // низ первого ряда — в экран
+        y = Math.min(y, top - bar);                   // но не прятать верх карточек под шапку
+      }
+      scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go([...dots.children].indexOf(b)); });
+  document.getElementById('sPrev').addEventListener('click', () => go(cur() - 1));
+  document.getElementById('sNext').addEventListener('click', () => go(cur() + 1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+  mark();
+  // автолистание раз в 6 секунд; стоит, пока курсор на баннере, фокус внутри или вкладка не видна
+  let hold = false;
+  slider.addEventListener('pointerenter', () => hold = true); slider.addEventListener('pointerleave', () => hold = false);
+  slider.addEventListener('focusin', () => hold = true); slider.addEventListener('focusout', () => hold = false);
+  if (multi && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setInterval(() => { if (!hold && !document.hidden) go(cur() + 1); }, 6000);
+}
+</script>
+<script>
+/* ---------- появление блоков при прокрутке ---------- */
+{
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // [селектор, вариант, шаг задержки внутри одной «волны»]
+    const groups = [
+      ['#catalog .head', '', 0], ['#chips .chip', 'chip', 45], ['#hint', '', 0], ['#grid .card', 'pop', 80],
+      ['.inhead > h2, .inhead > p', '', 90], ['.base > div', '', 90], ['.irow', 'right', 90],
+      ['#faq h2, #faq h2 + p', '', 90], ['#faq details', '', 70],
+    ];
+    const step = new Map();
+    for (const [sel, kind, st] of groups) document.querySelectorAll(sel).forEach(el => { el.dataset.rv = kind; step.set(el, st); });
+    const io = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).forEach((e, i) => {
+        const el = e.target;
+        el.style.setProperty('--d', (i * (step.get(el) || 0)) + 'ms');   // элементы одной волны — по очереди
+        el.classList.add('in'); io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    step.forEach((_, el) => io.observe(el));
+    document.documentElement.classList.add('rv');
+    // после переключения фильтра показанные карточки появляются заново волной
+    document.getElementById('chips').addEventListener('click', e => {
+      if (!e.target.closest('.chip')) return;
+      [...document.querySelectorAll('#grid .card:not([hidden])')].forEach((c, i) => {
+        io.unobserve(c);
+        c.style.transition = 'none'; c.classList.remove('in'); void c.offsetWidth; c.style.transition = '';
+        c.style.setProperty('--d', Math.min(i, 8) * 60 + 'ms'); c.classList.add('in');
+      });
+    });
+    // миниатюры в «Что внутри» выпрыгивают вслед за своей строкой
+    document.querySelectorAll('.irow').forEach(r => r.querySelectorAll('.th').forEach((t, i) => {
+      t.animate([{ scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 500, delay: 250 + i * 70, easing: 'cubic-bezier(.34,1.5,.5,1)', fill: 'backwards' }).pause();
+    }));
+    const thio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.th').forEach(t => t.getAnimations().forEach(a => a.play())); thio.unobserve(e.target); } }), { threshold: 0.2 });
+    document.querySelectorAll('.irow').forEach(r => thio.observe(r));
+  }
+}
+</script>
+
+<script>
+/* h1: последнее слово стирается и печатается заново */
+(() => {
+  const box = document.querySelector('.hero .tw'), w = box && box.querySelector('.tw-w');
+  if (!w || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const words = ['ухаживают', 'работают', 'любят'];
+  // ширина по самому длинному слову — строка не прыгает при смене
+  const fit = () => {
+    box.style.minWidth = '';
+    const keep = w.textContent; let max = 0;
+    for (const x of words){ w.textContent = x; max = Math.max(max, box.getBoundingClientRect().width); }
+    w.textContent = keep; box.style.minWidth = Math.ceil(max) + 'px';
+  };
+  document.fonts ? document.fonts.ready.then(fit) : fit();
+  addEventListener('resize', fit);
+  let i = 0;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  (async function loop(){
+    await wait(2200);
+    for (;;){
+      for (let t = w.textContent; t.length; ){ t = t.slice(0, -1); w.textContent = t; await wait(30); }
+      await wait(160);
+      i = (i + 1) % words.length;
+      const nx = words[i];
+      for (let k = 1; k <= nx.length; k++){ w.textContent = nx.slice(0, k); await wait(50 + Math.random() * 25); }
+      await wait(2000);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

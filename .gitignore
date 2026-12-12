@@ -1,0 +1,7 @@
+# исходники от дизайнера — на сайте не используются
+images/*.png
+# старые/неиспользуемые версии
+images/web/fl-red.webp
+images/web/banner.webp
+images/web/fl-fist.webp
+images/web/fl-hybrid.webp
