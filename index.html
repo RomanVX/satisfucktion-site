@@ -543,8 +543,55 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
     if (ST) build(); else draw();
   }
   // ---- вариант через ScrollTimeline: движение считает сам браузер синхронно с прокруткой (без рывков на iPhone) ----
-  const ST = 'ScrollTimeline' in window && !still;
+  // встроенные браузеры (Telegram, Instagram, VK…) двигают страницу и анимацию несинхронно — там полёт не привязан к пальцу:
+  // прокрутил чуть вниз — продукты сами улетают в логотип, вернулся наверх — прилетают обратно (?inapp=1 — проверить в Safari)
+  let INAPP = 'TelegramWebviewProxy' in window || /Telegram|FBAN|FBAV|Instagram|VKClient|Line\//i.test(navigator.userAgent) || /[?&]inapp\b/.test(location.search);
+  let ST = 'ScrollTimeline' in window && !still && !INAPP;
   let sAnims = [];
+  let flown = false, flyAnims = [];
+  const nearFirst = { 'fl-hyb': 0, 'fl-fist': 1, 'fl-rasp': 2, 'fl-spray': 3 };
+  function flyCheck(){
+    const h = hero.offsetHeight;
+    if (!flown && scrollY > h * 0.12) { flown = true; flyOut(); }
+    else if (flown && scrollY < h * 0.06) { flown = false; flyBack(); }
+  }
+  const logoC = () => { const R = logo.getBoundingClientRect(); return { x: R.left + R.width/2, y: R.top + R.height/2 }; };
+  // улёт: продукт фиксируется на экране там, где стоит, и летит в логотип (fixed — не зависит от прокрутки)
+  function flyOut(){
+    flyAnims.forEach(a => a.cancel()); flyAnims = [];
+    const L = logoC(), H = hero.getBoundingClientRect();
+    fls.forEach((el, i) => {
+      const x = H.left + el.offsetLeft, y = H.top + el.offsetTop, w = el.offsetWidth, h = el.offsetHeight;
+      Object.assign(el.style, { position: 'fixed', left: x + 'px', top: y + 'px', right: 'auto', zIndex: String(30 + (pos[i] ? pos[i].z : 0)) });
+      const o = { duration: 700, delay: (key(el, nearFirst) || 0) * 80, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' };
+      flyAnims.push(el.animate([{ translate: '0px 0px' }, { translate: `${L.x - x - w/2}px ${L.y - y - h/2}px` }], { ...o, composite: 'add' }),
+        el.animate([{ scale: '1', opacity: 1 }, { offset: .7, opacity: 1 }, { scale: '0.06', opacity: 0 }], o));
+    });
+    flyAnims.push(logo.animate([{ scale: '1' }, { scale: '1.12' }, { scale: '1' }], { duration: 450, delay: 650, easing: 'ease-in-out' }));
+  }
+  // возврат: продукт снова на своём месте в странице, а анимация ведёт его от логотипа к этому месту
+  function flyBack(){
+    const L = logoC();
+    for (const el of fls) Object.assign(el.style, { position: '', left: '', top: '', right: '' });
+    const H = hero.getBoundingClientRect();
+    flyAnims.forEach(a => a.cancel()); flyAnims = [];
+    fls.forEach(el => {
+      const cx = H.left + el.offsetLeft + el.offsetWidth/2, cy = H.top + el.offsetTop + el.offsetHeight/2;
+      const o = { duration: 700, delay: (3 - (key(el, nearFirst) || 0)) * 80, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' };
+      const a = el.animate([{ translate: `${L.x - cx}px ${L.y - cy}px` }, { translate: '0px 0px' }], { ...o, composite: 'add' });
+      flyAnims.push(a, el.animate([{ scale: '0.06', opacity: 0 }, { offset: .3, opacity: 1 }, { scale: '1', opacity: 1 }], o));
+      a.finished.then(() => { if (!flown) el.style.zIndex = ''; }, () => {});
+    });
+  }
+  // если панель браузера меняет саму высоту окна — это встроенный браузер, даже если не узнали его по имени
+  function toInApp(){
+    if (INAPP) return;
+    INAPP = true; ST = false;
+    sAnims.forEach(a => a.cancel()); sAnims = [];
+    txt.style.translate = ''; logo.style.scale = '';
+    for (const el of fls) el.style.translate = el.style.scale = el.style.opacity = el.style.zIndex = el.style.filter = '';
+    flyCheck();
+  }
   function state(el, i, sy, L){
     const p = clamp(sy / (hero.offsetHeight * 0.8));
     const c = pos[i], [a, b] = key(el, win) || [0.2, 1];
@@ -583,6 +630,7 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
     sAnims.push(logo.animate(S.map(sy => ({ offset: sy / max, scale: String(1 + 0.12 * Math.sin(Math.PI * clamp((sy / (hero.offsetHeight * 0.8) - 0.45) / 0.55))) })), opt));
   }
   function draw(){
+    if (INAPP) return flyCheck();
     const p = clamp(scrollY / (hero.offsetHeight * 0.8));
     txt.style.translate = `0px ${-scrollY * 0.18}px`;      // заголовок уходит чуть быстрее страницы
     const L = logo.getBoundingClientRect(), lx = L.left + L.width/2, ly = L.top + L.height/2;
@@ -634,7 +682,7 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
     const gate = document.getElementById('gate');
     if (gate && !gate.hidden) document.getElementById('gateYes').addEventListener('click', intro, { once: true }); else intro();
     let raf = 0;
-    if (!ST) addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
+    addEventListener('scroll', () => { if (!ST && !raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
     // высота страницы меняется (картинки, фильтры каталога) — шкала прокрутки другая, пересобираем
     if (ST) { let rh, lastH = 0; new ResizeObserver(() => { const h = document.documentElement.scrollHeight; if (h === lastH) return; lastH = h; clearTimeout(rh); rh = setTimeout(measure, 200); }).observe(document.body); }
     // на телефоне resize прилетает при каждом скрытии/показе панели браузера во время скролла — пересчитываем только при смене ширины
@@ -644,7 +692,7 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
     addEventListener('resize', () => {
       const ch = document.documentElement.clientHeight;
       if (innerWidth === lastW && touch) {
-        if (ST && ch !== lastCH && !intros.some(a => a.playState === 'running' || a.playState === 'pending')) { lastCH = ch; sAnims.forEach(a => a.cancel()); sAnims = []; build(); }
+        if (ch !== lastCH) { lastCH = ch; toInApp(); }
         return;
       }
       lastW = innerWidth; lastCH = ch; clearTimeout(rt); rt = setTimeout(() => { setVh(); softAll(); measure(); }, 150);
