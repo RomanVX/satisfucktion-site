@@ -128,7 +128,9 @@ p{margin:0}
 .card[hidden]{display:none}
 .card .pic{margin:0 -20px 10px;aspect-ratio:4/5;display:grid;place-items:center;background:#f4f4f4;position:relative;overflow:hidden}
 .card .pic svg{height:70%;width:auto}
-.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card .pic{flex:none}
+/* фото всегда заполняет рамку и обрезается равномерно сверху и снизу — товар остаётся по центру */
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .5s ease}
 .card:hover .pic img{transform:scale(1.04)}
 .card .ln{font-size:13px;font-weight:700;color:var(--mute)}
 .card .d{color:var(--mute);font-size:15px}
