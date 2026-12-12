@@ -485,9 +485,10 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
   // ширину не читаем на каждом кадре (это заставляет браузер пересчитывать вёрстку) — берём из кэша;
   // радиус округляем до 0.25px и пишем, только когда он изменился: перерисовка размытия дорогая
   const noBlur = matchMedia('(max-width: 900px)');   // на телефоне без размытия — оно даёт рывки
+  soft._calc = el => { if (el._b == null) el._b = el.dataset.blur * el.offsetWidth / el.getAttribute('width'); };
   function soft(el, f){
     if (noBlur.matches) f = 0;
-    if (el._b == null) el._b = el.dataset.blur * el.offsetWidth / el.getAttribute('width');
+    soft._calc(el);
     const px = Math.round(el._b * f * 4) / 4;
     if (px === el._px) return;
     el._px = px;
@@ -500,6 +501,7 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
     // во время въезда координаты искажены — ждём его окончания
     const running = intros.filter(a => a.playState === 'running' || a.playState === 'pending');
     if (running.length) { Promise.all(running.map(a => a.finished.catch(() => {}))).then(measure); return; }
+    sAnims.forEach(a => a.cancel()); sAnims = [];
     const saved = idles.map(a => { const t = a.currentTime; a.currentTime = 0; return t; });   // парение в ноль на время замера
     for (const el of fls){ el.style.translate = 'none'; el.style.scale = 'none'; el.style.zIndex = ''; }
     // центр в вёрстке (без transform) и сдвиг, который даёт CSS-transform (translateY(-50%) и т.п.):
@@ -512,7 +514,47 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
       return { lx, ly, vx, vy, x: lx + vx, y: ly + vy, z: parseInt(getComputedStyle(el).zIndex) || 0 };
     });
     idles.forEach((a, i) => { a.currentTime = saved[i]; });
-    draw();
+    if (ST) build(); else draw();
+  }
+  // ---- вариант через ScrollTimeline: движение считает сам браузер синхронно с прокруткой (без рывков на iPhone) ----
+  const ST = 'ScrollTimeline' in window && !still;
+  let sAnims = [];
+  function state(el, i, sy, L){
+    const p = clamp(sy / (hero.offsetHeight * 0.8));
+    const c = pos[i], [a, b] = key(el, win) || [0.2, 1];
+    const q = clamp((p - a) / (b - a)), e = q * q * (3 - 2 * q);
+    const lag = sy * (key(el, depth) || 0) * (1 - e);
+    const k = 1 - 0.94 * e;
+    const tx = c.x + (L.x - c.x) * e, ty = (c.y - sy) + (L.y - (c.y - sy)) * e + lag;
+    const ax = c.lx + c.vx * k, ay = c.ly - sy + c.vy * k;
+    return { tx: tx - ax, ty: ty - ay, k, o: 1 - clamp((q - 0.7) / 0.3), q };
+  }
+  function build(){
+    const de = document.documentElement, max = de.scrollHeight - de.clientHeight;
+    if (max <= 0) return;
+    const tl = new ScrollTimeline({ source: de, axis: 'block' });
+    const end = Math.min(hero.offsetHeight * 0.8, max), N = 48;
+    const S = Array.from({ length: N + 1 }, (_, j) => end * j / N); if (max > end) S.push(max);
+    const R = logo.getBoundingClientRect(), L = { x: R.left + R.width/2, y: R.top + R.height/2 };
+    const blurOn = !noBlur.matches, opt = { timeline: tl, fill: 'both', easing: 'linear' };
+    fls.forEach((el, i) => {
+      el.style.translate = el.style.scale = el.style.opacity = el.style.zIndex = el.style.filter = '';
+      const st = S.map(sy => state(el, i, sy, L));
+      // сдвиг — composite:add, чтобы складываться с въездом и покачиванием
+      sAnims.push(el.animate(S.map((sy, j) => ({ offset: sy / max, translate: `${st[j].tx}px ${st[j].ty}px` })), { ...opt, composite: 'add' }));
+      sAnims.push(el.animate(S.map((sy, j) => {
+        const f = { offset: sy / max, scale: String(st[j].k), opacity: st[j].o };
+        if (el.dataset.blur) { soft._calc(el); f.filter = blurOn ? `blur(${(el._b * (1 - clamp(st[j].q / 0.5))).toFixed(2)}px)` : 'none'; }
+        return f;
+      }), opt));
+      // поверх шапки — ступенькой, как только начался полёт
+      const z = pos[i].z || 0, [a] = key(el, win) || [0.2, 1], o1 = Math.min(1, (a * hero.offsetHeight * 0.8 + 1) / max);
+      sAnims.push(el.animate([{ offset: 0, zIndex: String(z) }, { offset: o1, zIndex: String(z) }, { offset: o1, zIndex: String(30 + z) }, { offset: 1, zIndex: String(30 + z) }], opt));
+    });
+    txt.style.translate = '';
+    sAnims.push(txt.animate([{ offset: 0, translate: '0px 0px' }, { offset: 1, translate: `0px ${-max * 0.18}px` }], opt));
+    logo.style.scale = '';
+    sAnims.push(logo.animate(S.map(sy => ({ offset: sy / max, scale: String(1 + 0.12 * Math.sin(Math.PI * clamp((sy / (hero.offsetHeight * 0.8) - 0.45) / 0.55))) })), opt));
   }
   function draw(){
     const p = clamp(scrollY / (hero.offsetHeight * 0.8));
@@ -566,7 +608,9 @@ document.getElementById('gateNo').addEventListener('click', () => { document.get
     const gate = document.getElementById('gate');
     if (gate && !gate.hidden) document.getElementById('gateYes').addEventListener('click', intro, { once: true }); else intro();
     let raf = 0;
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
+    if (!ST) addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
+    // высота страницы меняется (картинки, фильтры каталога) — шкала прокрутки другая, пересобираем
+    if (ST) { let rh, lastH = 0; new ResizeObserver(() => { const h = document.documentElement.scrollHeight; if (h === lastH) return; lastH = h; clearTimeout(rh); rh = setTimeout(measure, 200); }).observe(document.body); }
     // на телефоне resize прилетает при каждом скрытии/показе панели браузера во время скролла — пересчитываем только при смене ширины
     let rt, lastW = innerWidth; const touch = matchMedia('(pointer: coarse)').matches;
     addEventListener('resize', () => { if (innerWidth === lastW && touch) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { softAll(); measure(); }, 150); });
